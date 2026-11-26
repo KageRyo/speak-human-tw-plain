@@ -5,20 +5,20 @@ Cursor 支援 Agent Skills：把 skill 放進使用者層級或專案層級的 s
 ## 方法一：使用者層級（所有專案可用，推薦）
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.cursor/skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git ~/.cursor/skills/speak-human-tw
 ```
 
 ## 方法二：專案層級（跟著 repo 走，適合團隊共用）
 
 ```bash
 cd your-project
-git clone https://github.com/Raymondhou0917/speak-human-tw.git .cursor/skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git .cursor/skills/speak-human-tw
 ```
 
 團隊成員 pull 下來就都能用。不想把整包進版控，可以在 `.gitignore` 排除後改用 submodule：
 
 ```bash
-git submodule add https://github.com/Raymondhou0917/speak-human-tw.git .cursor/skills/speak-human-tw
+git submodule add https://github.com/KageRyo/speak-human-tw-plain.git .cursor/skills/speak-human-tw
 ```
 
 ## 驗證安裝

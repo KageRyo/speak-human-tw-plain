@@ -1,12 +1,12 @@
 <div align="center">
 
-# 說人話 speak-human-tw
+# 說人話 speak-human-tw-plain
 
 ### *字都對，卻不像人講的話？那就是 AI 味。*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.0-brightgreen.svg)](CHANGELOG.md)
-[![Benchmark](https://img.shields.io/badge/benchmark-42_cases-blue.svg)](evals/benchmark.md)
+[![Version](https://img.shields.io/badge/version-1.4.0--plain.1-brightgreen.svg)](CHANGELOG.md)
+[![Benchmark](https://img.shields.io/badge/benchmark-44_cases-blue.svg)](evals/benchmark.md)
 [![zh-TW](https://img.shields.io/badge/zh--TW-Taiwan-e4002b.svg)](references/taiwan-localization.md)
 [![GitHub stars](https://img.shields.io/github/stars/Raymondhou0917/speak-human-tw?style=social)](https://github.com/Raymondhou0917/speak-human-tw/stargazers)
 
@@ -43,6 +43,19 @@
 不是把你的稿子洗成機器人，是把 AI 味洗掉、把你洗回來。
 
 </div>
+
+## 這個版本改了什麼
+
+KageRyo 維護的 [speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw) fork。Codex 和 Claude Code 裝好後都用 `speak-human-tw` 呼叫。
+
+| 原句 | 改法 |
+| :-- | :-- |
+| 新版加了 CSV 匯出。這不代表舊版設計就沒有價值。 | 新版加了 CSV 匯出。 |
+| 這項調整或許有可能影響轉換率。 | 這項調整可能影響轉換率。 |
+
+「單人操作已通過測試，多人同時送出仍待驗證」這句會留下。讀者需要知道目前測過哪些情況，才能決定要不要上線。
+
+完整變更見 [CHANGELOG.md](CHANGELOG.md)。
 
 <div align="center">
 
@@ -132,7 +145,7 @@
 **Claude Code**：
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.claude/skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git ~/.claude/skills/speak-human-tw
 ```
 
 裝好後在對話裡說「幫這段去 AI 味」「這段好 AI，說人話」就會自動觸發。
@@ -140,7 +153,7 @@ git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.claude/skills/
 **Codex（單次使用）**：
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git && cd speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git speak-human-tw && cd speak-human-tw
 codex exec -C . "讀取 ./SKILL.md，按規則改寫以下文字，這次直接套用不用先問我：（貼上你的文字）"
 ```
 
@@ -219,11 +232,11 @@ codex exec -C . "讀取 ./SKILL.md，按規則改寫以下文字，這次直接�
 
 ## 評測
 
-[evals/benchmark.md](evals/benchmark.md) 目前 42 條用例：27 條 SF（該改必中）＋ 15 條 SNF（不可誤殺）。SNF 專門保護容易被誤殺的情況：有事實撐著的排比、有來源的數據、金流制式條款、長文節奏句、被討論的 AI 味詞、有選擇條件的「用 A 或用 B」。
+[evals/benchmark.md](evals/benchmark.md) 目前有 44 條用例，28 條檢查該改的地方，16 條檢查應保留的內容。後者包括有來源的數據、金流制式條款、長文節奏，以及會影響上線決策的測試範圍。
 
 判分含「不換湯」規則：刪掉「標誌著」卻補上「象徵著」，記失敗。跑法見 [evals/run-eval.md](evals/run-eval.md)。
 
-**評測保證什麼、不保證什麼**：這 42 條驗的是「該改的有改到、不該動的沒被動、沒有換湯不換藥、事實一字沒漂」。**沒有任何一條在測「改完更有人味」**——人味沒辦法自動判分，硬要打分數就會變成另一種公式。那部分靠 [humanize.md](references/humanize.md) 的正向目標和你自己的判斷，這個專案不宣稱它可量化。
+評測會檢查原本的問題有沒有改到，刪掉的套話有沒有換個說法又寫回去，以及原文的意思有沒有變。改寫後讀起來怎麼樣，可以參考 [humanize.md](references/humanize.md) 裡的例子。
 
 ## 安裝
 
@@ -235,6 +248,28 @@ codex exec -C . "讀取 ./SKILL.md，按規則改寫以下文字，這次直接�
 | OpenCode | [install/opencode.md](install/opencode.md) |
 
 核心只需要 `SKILL.md` 一個檔案（lite）；要完整的 35+ 種痕跡、台灣用語表和誤殺防護，帶上 `references/` 完整包（full）。
+
+### Codex 和 Claude Code 共用安裝
+
+把 fork 裝進 Codex 的個人 skills 目錄，再讓 Claude Code 讀同一份。已有同名 skill 時，先把舊版移到 skills 目錄外備份。Claude Code 如果已連到同一個目錄，沿用原本的符號連結即可。
+
+```bash
+git clone --branch v1.4.0-plain.1 https://github.com/KageRyo/speak-human-tw-plain.git ~/.agents/skills/speak-human-tw
+mkdir -p ~/.claude/skills
+if [ ! -e ~/.claude/skills/speak-human-tw ] && [ ! -L ~/.claude/skills/speak-human-tw ]; then
+  ln -s ~/.agents/skills/speak-human-tw ~/.claude/skills/speak-human-tw
+fi
+```
+
+開新對話後，Codex 用 `$speak-human-tw`，Claude Code 用 `/speak-human-tw`。
+
+### 跟進原版更新
+
+維護用的 Git checkout 把 `origin` 指向這個 fork。用 `git remote add upstream https://github.com/Raymondhou0917/speak-human-tw.git` 加入原版。
+
+同步時先 `git fetch origin` 和 `git fetch upstream`，從 `origin/master` 開分支，再合併 `upstream/master`。檢查差異，並跑 [SF-12、SF-28 和 SNF-16](evals/benchmark.md) 後再合併、推送。共用安裝從 `origin` 拉取更新，用 `git switch --detach` 切到驗證過的標籤。要回退時，切回上一個標籤即可。
+
+版本號以原版為底，加上 `-plain.N`。同樣基於原版 `1.4.0` 的下一版會用 `v1.4.0-plain.2`。
 
 ## 常見問題
 
@@ -290,7 +325,7 @@ codex exec -C . "讀取 ./SKILL.md，按規則改寫以下文字，這次直接�
 
 ## 關於作者
 
-這個 skill 來自[雷蒙（侯智薰）](https://github.com/Raymondhou0917) 這 3 年多的真實 AI 協作紀錄、寫作模式萃取。我經營「雷蒙三十」，寫數位工作術、AI 應用、一人公司和超級個體的經營模式，這個 skill 本來只是自己用，後來想公開給其他人，花了我好幾個晚上去重新打磨、潤飾和呈現，希望對需要的人有幫助。
+原版由[雷蒙（侯智薰）](https://github.com/Raymondhou0917) 根據三年多的 AI 協作紀錄和寫作經驗整理。他經營「雷蒙三十」，寫數位工作術、AI 應用和個人事業經營。
 
 ► 想認識更多雷蒙的產品和課程？
 

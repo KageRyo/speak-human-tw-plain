@@ -5,7 +5,7 @@ Claude Code 會自動讀 `~/.claude/skills/` 下每個 skill 的 frontmatter des
 ## 方法一：clone 進 skills 目錄（最簡單）
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.claude/skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git ~/.claude/skills/speak-human-tw
 ```
 
 ## 方法二：symlink 跟隨更新（推薦長期使用）
@@ -13,7 +13,7 @@ git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.claude/skills/
 clone 到你慣用的專案目錄，再軟連結進 skills 目錄。之後 `git pull` 就能更新，不用重複安裝：
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/projects/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git ~/projects/speak-human-tw
 ln -s ~/projects/speak-human-tw ~/.claude/skills/speak-human-tw
 ```
 
@@ -22,7 +22,7 @@ ln -s ~/projects/speak-human-tw ~/.claude/skills/speak-human-tw
 把這句丟給 Claude Code：
 
 ```
-幫我安裝這個 skill：https://github.com/Raymondhou0917/speak-human-tw
+幫我安裝這個 skill：https://github.com/KageRyo/speak-human-tw-plain
 clone 到 ~/.claude/skills/speak-human-tw
 ```
 

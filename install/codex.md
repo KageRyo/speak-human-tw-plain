@@ -1,13 +1,13 @@
 # Codex 安裝指南
 
-Codex（CLI 與 app）沒有全域 skills 目錄的自動發現機制，用下面三種方式擇一。
+Codex 可從個人 skills 目錄載入，也可以用在單一專案或單次對話。
 
 ## 方法一：單次使用（最快）
 
 clone 下來，用 `codex exec` 指定讀取規則：
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git && cd speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git speak-human-tw && cd speak-human-tw
 codex exec -C . "讀取 ./SKILL.md 與 ./references/ 下所有檔案，按規則改寫以下文字，這次直接套用不用先問我：
 
 （貼上你的文字）"
@@ -33,7 +33,7 @@ codex exec -C . "讀取 ./SKILL.md，用 annotation mode 檢查以下文字，�
 
 ```bash
 cd your-project
-git clone https://github.com/Raymondhou0917/speak-human-tw.git skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git skills/speak-human-tw
 ```
 
 `AGENTS.md` 加這段：
@@ -50,13 +50,13 @@ git clone https://github.com/Raymondhou0917/speak-human-tw.git skills/speak-huma
 
 ## 方法三：Codex skills 目錄
 
-Codex 支援 `~/.codex/skills/` 的環境（依版本而定），直接 clone 進去：
+要在各個專案都能呼叫，把 fork 裝進 `~/.agents/skills/`。
 
 ```bash
-git clone https://github.com/Raymondhou0917/speak-human-tw.git ~/.codex/skills/speak-human-tw
+git clone https://github.com/KageRyo/speak-human-tw-plain.git ~/.agents/skills/speak-human-tw
 ```
 
-裝完開新 session，說「用 speak-human-tw 幫我改這段」驗證是否命中。
+開新對話，用 `$speak-human-tw` 呼叫。有裝 Claude Code 時，可以[共用同一份](../README.md#codex-和-claude-code-共用安裝)。
 
 ## 更新
 

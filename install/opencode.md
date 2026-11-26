@@ -9,13 +9,13 @@ OpenCode 會自動掃 `~/.config/opencode/skills/*/SKILL.md`，把這個 repo �
 macOS／Linux：
 
 ```bash
-git clone --depth 1 https://github.com/Raymondhou0917/speak-human-tw.git ~/.config/opencode/skills/speak-human-tw
+git clone --depth 1 https://github.com/KageRyo/speak-human-tw-plain.git ~/.config/opencode/skills/speak-human-tw
 ```
 
 Windows（PowerShell）：
 
 ```powershell
-git clone --depth 1 https://github.com/Raymondhou0917/speak-human-tw.git "$env:USERPROFILE\.config\opencode\skills\speak-human-tw"
+git clone --depth 1 https://github.com/KageRyo/speak-human-tw-plain.git "$env:USERPROFILE\.config\opencode\skills\speak-human-tw"
 ```
 
 資料夾名稱一定要是 `speak-human-tw`：OpenCode 要求資料夾名稱跟 `SKILL.md` 裡的 `name` 一致，改名就讀不到。

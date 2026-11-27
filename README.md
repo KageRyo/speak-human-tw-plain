@@ -5,7 +5,7 @@
 ### *字都對，卻不像人講的話？那就是 AI 味。*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.4.0--plain.1-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.0--plain.2-brightgreen.svg)](CHANGELOG.md)
 [![Benchmark](https://img.shields.io/badge/benchmark-44_cases-blue.svg)](evals/benchmark.md)
 [![zh-TW](https://img.shields.io/badge/zh--TW-Taiwan-e4002b.svg)](references/taiwan-localization.md)
 [![GitHub stars](https://img.shields.io/github/stars/Raymondhou0917/speak-human-tw?style=social)](https://github.com/Raymondhou0917/speak-human-tw/stargazers)
@@ -254,7 +254,7 @@ codex exec -C . "讀取 ./SKILL.md，按規則改寫以下文字，這次直接�
 把 fork 裝進 Codex 的個人 skills 目錄，再讓 Claude Code 讀同一份。已有同名 skill 時，先把舊版移到 skills 目錄外備份。Claude Code 如果已連到同一個目錄，沿用原本的符號連結即可。
 
 ```bash
-git clone --branch v1.4.0-plain.1 https://github.com/KageRyo/speak-human-tw-plain.git ~/.agents/skills/speak-human-tw
+git clone --branch v1.4.0-plain.2 https://github.com/KageRyo/speak-human-tw-plain.git ~/.agents/skills/speak-human-tw
 mkdir -p ~/.claude/skills
 if [ ! -e ~/.claude/skills/speak-human-tw ] && [ ! -L ~/.claude/skills/speak-human-tw ]; then
   ln -s ~/.agents/skills/speak-human-tw ~/.claude/skills/speak-human-tw
@@ -267,9 +267,9 @@ fi
 
 維護用的 Git checkout 把 `origin` 指向這個 fork。用 `git remote add upstream https://github.com/Raymondhou0917/speak-human-tw.git` 加入原版。
 
-同步時先 `git fetch origin` 和 `git fetch upstream`，從 `origin/master` 開分支，再合併 `upstream/master`。檢查差異，並跑 [SF-12、SF-28 和 SNF-16](evals/benchmark.md) 後再合併、推送。共用安裝從 `origin` 拉取更新，用 `git switch --detach` 切到驗證過的標籤。要回退時，切回上一個標籤即可。
+同步時先 `git fetch origin` 和 `git fetch upstream`，從 `origin/master` 開分支，再合併 `upstream/master`。檢查差異，並跑 [SF-12、SF-23、SF-28 和 SNF-16](evals/benchmark.md) 後再合併、推送。共用安裝從 `origin` 拉取更新，用 `git switch --detach` 切到驗證過的標籤。要回退時，切回上一個標籤即可。
 
-版本號以原版為底，加上 `-plain.N`。同樣基於原版 `1.4.0` 的下一版會用 `v1.4.0-plain.2`。
+版本號以原版為底，加上 `-plain.N`。同樣基於原版 `1.4.0` 的下一版會用 `v1.4.0-plain.3`。
 
 ## 常見問題
 

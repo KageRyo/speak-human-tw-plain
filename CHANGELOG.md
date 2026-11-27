@@ -2,6 +2,24 @@
 
 本檔案記錄每個版本的變更。格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/)，每版固定四段：Added（新增）、Changed（變更）、Tested（驗證）、Notes（邊界與未做的事）。
 
+## [1.4.0-plain.2] - 2026-11-27
+
+### Changed
+
+- 作者指定逐字保留的句子，改寫時直接從原文帶入，連「並且」這類連接詞也照留。上一版曾把 SF-23 的「並且加開」改成「並加開」。
+- 交稿前的檢查第一步改成逐字比對這些句子，有差異就貼回原句。`references/protected-list.md` 的核對步驟同步更新。
+- README 的同步檢查加入 SF-23。
+
+### Tested
+
+- 跑完 44 條評測。SF 通過 23／28，SNF 通過 16／16，SF-23 通過，詳見 [評測結果](evals/results-v1.4.0-plain.2.md)。
+- 前 32 條由 Codex 改寫，後 12 條因 Codex 用量用完改由 Claude Opus 5.5 改寫。
+- 沒過的 5 條 SF 改用 Claude 對照上一版。其中 4 條兩版都通過，SF-14 兩版各跑 4 次都是過 2 次。
+
+### Notes
+
+- 以 `v1.4.0-plain.1` 為基礎。原版目前沒有新提交要合併。
+
 ## [1.4.0-plain.1] - 2026-11-26
 
 ### Added

@@ -1,6 +1,6 @@
 # 評測集 Benchmark
 
-> 版本：v1.4.0-plain.1 ｜ 用例總數：44 條（28 SF ＋ 16 SNF）
+> 版本：v1.4.0-plain.2 ｜ 用例總數：44 條（28 SF ＋ 16 SNF）
 > 執行方式見 [run-eval.md](run-eval.md)。
 
 兩類用例成對維護：
